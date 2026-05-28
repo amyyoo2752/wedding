@@ -1,0 +1,333 @@
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 청첩장</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 기본 스타일 초기화 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Nanum Myeongjo', serif;
+            background-color: #f6f5f0; /* 따뜻하고 부드러운 베이지 톤 */
+            color: #333333;
+            line-height: 1.8;
+            letter-spacing: -0.5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        /* 모바일 화면 최적화 컨테이너 (최대 너비 430px로 앱 크기 고정) */
+        .invitation-container {
+            width: 100%;
+            max-width: 430px;
+            background-color: #ffffff;
+            box-shadow: 0px 4px 25px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* 공통 섹션 패딩 및 타이틀 */
+        section {
+            padding: 60px 24px;
+        }
+        .section-title {
+            font-size: 13px;
+            color: #b59d82; /* 은은한 골드 브라운 */
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        /* 디데이 스타일 */
+        .d-day-badge {
+            display: inline-block;
+            background-color: #b59d82;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* 1. 메인 커버 섹션 */
+        .cover {
+            padding: 70px 24px 30px 24px;
+            background-color: #fcfbfa;
+        }
+        .cover .wedding-date {
+            font-size: 13px;
+            color: #b59d82;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .cover .wedding-names {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: #1a1a1a;
+        }
+        .cover .main-img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: block;
+        }
+
+        /* 2. 초대글 섹션 */
+        .greetings {
+            background-color: #ffffff;
+        }
+        .greetings .greeting-text {
+            font-size: 14.5px;
+            color: #555555;
+            margin-bottom: 45px;
+            line-height: 2.1;
+        }
+        .greetings .family-relations {
+            font-size: 15px;
+            color: #222222;
+            line-height: 2.3;
+        }
+        .greetings .family-relations span {
+            color: #999999;
+            font-size: 12.5px;
+            margin: 0 4px;
+        }
+
+        /* 중간 감성 이미지 섹션 */
+        .middle-photo-section {
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .middle-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 3. 일시 및 장소 섹션 */
+        .details-section {
+            background-color: #fcfbfa;
+            border-top: 1px solid #f2f0ea;
+            border-bottom: 1px solid #f2f0ea;
+        }
+        .details-time {
+            font-size: 18px;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 8px;
+        }
+        .details-venue {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+        .details-address {
+            font-size: 13px;
+            color: #888888;
+            margin-bottom: 35px;
+            word-break: keep-all;
+            padding: 0 10px;
+        }
+        .map-wrapper {
+            position: relative;
+            padding-bottom: 70%; /* 16:9 비율 주변 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .map-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 4. 마음 전하실 곳 (축의금 계좌) */
+        .account-section {
+            background-color: #ffffff;
+        }
+        .account-intro {
+            font-size: 13.5px;
+            color: #666666;
+            margin-bottom: 25px;
+        }
+        details {
+            background-color: #f7f6f2;
+            margin-bottom: 12px;
+            padding: 16px;
+            border-radius: 4px;
+            text-align: left;
+            cursor: pointer;
+        }
+        summary {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #444444;
+            outline: none;
+            list-style: none; /* 기본 화살표 제거 */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary::-webkit-details-marker {
+            display: none; /* 사파리 화살표 제거 */
+        }
+        summary::after {
+            content: "접기/펼치기";
+            font-size: 11px;
+            color: #b59d82;
+            font-weight: normal;
+        }
+        .account-row {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #e3decb;
+            font-size: 13.5px;
+            color: #444444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .copy-button {
+            background-color: #b59d82;
+            color: #ffffff;
+            border: none;
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* 5. 마감 이미지 섹션 */
+        .closing-photo-section {
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .closing-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 푸터 */
+        footer {
+            padding: 40px 24px;
+            background-color: #f0ede6;
+            font-size: 11px;
+            color: #9c968c;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-container">
+        
+        <section class="cover">
+            <div class="d-day-badge">WEDDING D-390</div>
+            <div class="wedding-date">2027. 06. 22. TUESDAY</div>
+            <div class="wedding-names">신랑 이몽룡 &nbsp;&middot;&nbsp; 신부 성춘향</div>
+            <img src="사진13.jpg" alt="메인 웨딩 사진" class="main-img">
+        </section>
+
+        <section class="greetings">
+            <div class="section-title">INVITATION</div>
+            <p class="greeting-text">
+                싱그러운 바람이 불어오는 계절,<br>
+                두 사람이 하나가 되는<br>
+                소중한 서약을 맺으려 합니다.<br>
+                <br>
+                함께 마주 보며 다져온 다정한 신뢰로<br>
+                아름답고 올곧은 가정을 이루겠습니다.<br>
+                <br>
+                저희의 첫걸음을 축복해 주시는 마음으로<br>
+                함께 자리해 주시면 감사하겠습니다.
+            </p>
+            
+            <div class="family-relations">
+                이현세 · 박남정 <span>의 장남</span> <b>몽룡</b><br>
+                성민우 · 한향단 <span>의 장녀</span> <b>춘향</b>
+            </div>
+        </section>
+
+        <section class="middle-photo-section">
+            <img src="사진19.jpg" alt="웨딩 사진 2" class="middle-img">
+        </section>
+
+        <section class="details-section">
+            <div class="section-title">DATE & VENUE</div>
+            <div class="details-time">2027년 6월 22일 화요일</div>
+            <div class="details-venue">Venezia, Italy</div>
+            <div class="details-address">Via Orlanda, 1, 30173 Venezia VE, 이탈리아</div>
+            
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.843743501761!2d12.269292376918803!3d45.48042663220478!2m3!1f0!2f0!3f0!3m2!1i1024!2i1024!3f104!3m3!1m2!1s0x477b53942472d0fd%3A0x6b185387fbf3ec45!2sVia%20Orlanda%2C%201%2C%2030173%20Venezia%20VE%2C%20Italy!5e0!3m2!1sko!2skr!4v1716900000000!5m2!1sko!2skr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <section class="account-section">
+            <div class="section-title">INFORMATION</div>
+            <p class="account-intro">축복해 주시는 따뜻한 마음을 소중히 간직하겠습니다.</p>
+            
+            <details>
+                <summary>신랑측 마음 전하실 곳</summary>
+                <div class="account-row">
+                    <span>국민은행 123456-01-123456<br><b>이몽룡</b></span>
+                    <button class="copy-button" onclick="copyToClipboard('12345601123456')">복사</button>
+                </div>
+                <div class="account-row">
+                    <span>신한은행 987-654-321098<br><b>이현세 (부)</b></span>
+                    <button class="copy-button" onclick="copyToClipboard('987654321098')">복사</button>
+                </div>
+            </details>
+
+            <details>
+                <summary>신부측 마음 전하실 곳</summary>
+                <div class="account-row">
+                    <span>우리은행 1002-123-456789<br><b>성춘향</b></span>
+                    <button class="copy-button" onclick="copyToClipboard('1002123456789')">복사</button>
+                </div>
+            </details>
+        </section>
+
+        <section class="closing-photo-section">
+            <img src="사진22.jpg" alt="웨딩 사진 3" class="closing-img">
+        </section>
+
+        <footer>
+            THANK YOU<br>
+            &copy; 2027. LEE & SEONG. All rights reserved.
+        </footer>
+
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert("계좌번호가 복사되었습니다.");
+            }, function() {
+                alert("복사에 실패했습니다. 번호를 직접 입력해 주세요.");
+            });
+        }
+    </script>
+
+</body>
